@@ -1,0 +1,43 @@
+<form #postform="ngForm" (ngSubmit)="onpostadd()">
+  <div class="form-group">
+    <label for="title">Title</label>
+    <input type="text" required class="form-control" ngModel name="title" />
+  </div>
+
+  <div class="form-group">
+    <label for="content">Content</label>
+
+    <textarea id="content"  required  name="content" rows="4" class="form-control" ngModel>
+    </textarea>
+  </div>
+
+ <div class="form-group">
+  <label for="userId">userId</label>
+
+  <select
+    id="userId"
+    name="userId"
+    required
+    class="form-control"
+    ngModel>
+
+    <option value="" disabled selected>Select User</option>
+
+    <option *ngFor="let uid of userids" [value]="uid">
+      {{ uid }}
+    </option>
+  </select>
+</div>
+
+
+  <div>
+    <button
+    [disabled]="postform.invalid"
+    *ngIf="!isInEditMode"
+    mat-flat-button color="primary" class="mr-2">Add</button>
+    <button type="button" (click)="onUpdate()" *ngIf="isInEditMode" mat-flat-button color="primary" class="mr-2">update</button>
+    <button type="button"
+    (click)="onmatclose()"
+    mat-flat-button color="accent">Close</button>
+  </div>
+</form>

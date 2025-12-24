@@ -1,0 +1,11 @@
+<div class="alert alert-info"
+[innerHTML]="msg" || Are You Sure..!!
+>
+  {{ msg ? msg : 'Are you sure..!!' }}
+</div>
+
+
+<div class="d-flex justify-content-between">
+    <button  (click)="onremove(true)" mat-flat-button color="primary">yes</button>
+    <button (click)="onremove(false)" mat-flat-button color="warn">no</button>
+</div>

@@ -1,0 +1,28 @@
+<div class="row">
+  <div class="col-12">
+    <div class="header">
+      <h2 class="d-flex justify-content-center align-items-center">
+        Add Post
+
+        <button
+          (click)="onmatopen()"
+          mat-mini-fab
+          color="accent"
+          class="ml-2"
+          aria-label="Add post"
+        >
+          <mat-icon>add</mat-icon>
+        </button>
+      </h2>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 offset-md-3">
+    <app-post-card
+      [postobj]="post"
+      *ngFor="let post of postarr"
+    ></app-post-card>
+  </div>
+</div>
